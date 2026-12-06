@@ -5,7 +5,7 @@ name = "SearXNG"
 description.en = "Internet metasearch engine which aggregates results from more than 70 search services"
 description.fr = "Méta-moteur de recherche qui rassemble les résultats de plus de 70 services de recherche"
 
-version = "2026.11.29~ynh1"
+version = "2026.12.06~ynh1"
 
 maintainers = ["ewilly"]
 
@@ -44,8 +44,8 @@ ram.runtime = "200M"
 	[resources.sources]
 
 		[resources.sources.main]
-		url = "https://github.com/searxng/searxng/archive/254cb81591b13db0814f1dd2f38e20143839681a.tar.gz"
-		sha256 = "4586a503467f6d20d86d91b1ae947b5c66faeef76398d80af5402a20f9bac52a"
+		url = "https://github.com/searxng/searxng/archive/41017942909eb759cf3f0ed820d7b8001582ef0a.tar.gz"
+		sha256 = "326f52e4cf86b60771c19d005a0e9b8ed921be3d62e472942259eb852edc86c3"
 		autoupdate.strategy = "latest_github_commit"
 
 	[resources.system_user]
