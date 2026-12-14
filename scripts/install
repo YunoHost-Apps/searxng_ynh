@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC2154,SC1091
+#
 
 source _common.sh
 source /usr/share/yunohost/helpers
@@ -22,7 +26,9 @@ myynh_install_searxng
 #=================================================
 ynh_script_progression "Adding $app's configuration files..."
 
+# shellcheck disable=SC2034
 secret_key=$(ynh_string_random)
+
 ynh_config_add --template="settings.yml" \
 	--destination="$install_dir/settings.yml"
 ynh_config_add --template="$install_dir/searxng-src/searx/limiter.toml" \
