@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC2154,SC1091
+#
 
 source _common.sh
 source /usr/share/yunohost/helpers
