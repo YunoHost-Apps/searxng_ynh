@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC2154,SC1091
+#
 
 #=================================================
 # COMMON VARIABLES AND CUSTOM HELPERS
@@ -9,8 +13,9 @@ myynh_prepare_source () {
 	ynh_setup_source --dest_dir="$install_dir/searxng-src"
 
 	# Retrieve version information
-	local version=$(ynh_read_manifest "version" | cut -d'~' -f1)
-	local commit=$(ynh_read_manifest "resources.sources.main.url" | xargs basename | head -c 9)
+	local version commit
+	version=$(ynh_read_manifest "version" | cut -d'~' -f1)
+	commit=$(ynh_read_manifest "resources.sources.main.url" | xargs basename | head -c 9)
 
 	# Set needed information
 	version_string="$version+$commit"
@@ -26,7 +31,7 @@ myynh_prepare_source () {
 }
 
 myynh_install_searxng () {
-	pushd "$install_dir"
+	pushd "$install_dir" || exit
 		# Create the virtual environment
 		ynh_exec_as_app python3 -m venv "searxng-pyenv"
 		
@@ -43,7 +48,7 @@ myynh_install_searxng () {
 
 # Set permissions
 myynh_set_permissions () {
-	chown -R $app: "$install_dir"
+	chown -R "$app": "$install_dir"
 	chmod u=rwX,g=rX,o= "$install_dir"
 	chmod -R o-rwx "$install_dir"
 }
